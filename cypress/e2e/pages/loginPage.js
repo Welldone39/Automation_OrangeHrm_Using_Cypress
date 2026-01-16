@@ -45,6 +45,29 @@ class loginPage {
     this.requiredMessage(field)
       .should('contain.text', 'Required')
   }
+
+  socialLinkedIn() {
+    return cy.get('a[href="https://www.linkedin.com/company/orangehrm/mycompany/"]')
+  }
+
+  socialFacebook() {
+    return cy.get(
+      'a[href="https://www.facebook.com/OrangeHRM/"]'
+    )
+  }
+
+  socialTwitter() {
+    return cy.get(
+      'a[href="https://twitter.com/orangehrm?lang=en"]'
+    )
+    //a[@href='https://twitter.com/orangehrm?lang=en']//*[name()='svg']
+  }
+
+  socialYouTube() {
+    return cy.get(
+      'a[href="https://www.youtube.com/c/OrangeHRMInc"]'
+    )
+  }
 }
 
 export default new loginPage()

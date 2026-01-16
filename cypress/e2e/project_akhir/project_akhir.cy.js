@@ -133,11 +133,37 @@ describe('Scenario Verify function login', () => {
 //     cy.contains('Reset Password').should('be.visible')
 //   })
 
-  it('The system shall redirect users to the OrangeHRM LinkedIn page', ()=>{
-     cy.get('a[href="https://www.linkedin.com/company/orangehrm/mycompany/"]')
+    it('The system shall redirect users to the OrangeHRM LinkedIn page', () => {
+    loginPage.socialLinkedIn()
+        .should('be.visible')
+        .and('have.attr', 'target', '_blank')
+        .and('have.attr', 'href')
+        .and('include', 'linkedin.com/company/orangehrm')
+    })
+    
+    it('TC0XX - The system shall redirect users to the OrangeHRM Facebook page', () => {
+    loginPage.socialFacebook()
     .should('be.visible')
     .and('have.attr', 'target', '_blank')
     .and('have.attr', 'href')
-    .and('include', 'linkedin.com/company/orangehrm')
-  })
+    .and('include', 'facebook.com/OrangeHRM')
+    })
+
+    it('TC0XX - The system shall redirect users to the OrangeHRM Twitter page', () => {
+    loginPage.socialTwitter()
+    .should('be.visible')
+    .and('have.attr', 'target', '_blank')
+    .and('have.attr', 'href')
+    .and('include', 'twitter.com/orangehrm')
+    })
+
+    it('TC0XX - The system shall redirect users to the OrangeHRM YouTube page', () => {
+    loginPage.socialYouTube()
+    .should('be.visible')
+    .and('have.attr', 'target', '_blank')
+    .and('have.attr', 'href')
+    .and('include', 'youtube.com')
+    })
+
+
 })
