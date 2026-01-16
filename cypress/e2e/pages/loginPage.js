@@ -68,6 +68,13 @@ class loginPage {
       'a[href="https://www.youtube.com/c/OrangeHRMInc"]'
     )
   }
+
+  footerhrm() {
+    return cy.get(
+        'a[href="http://www.orangehrm.com"]'
+        
+    )
+  }
 }
 
 export default new loginPage()
