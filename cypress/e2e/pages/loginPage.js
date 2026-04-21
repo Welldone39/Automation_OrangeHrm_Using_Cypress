@@ -1,17 +1,18 @@
 class loginPage {
-    visit() {
-    cy.intercept('GET', '**/core/i18n/messages').as('i18n')
+  visit() {
     cy.visit('https://opensource-demo.orangehrmlive.com/web/index.php/auth/login')
-    cy.wait('@i18n')
+
+    cy.get('input[name="username"]', { timeout: 10000 })
+      .should('be.visible')
   }
 
   // Selector
   usernameInput() {
-    return cy.get("input[placeholder='Username']")
+    return cy.get('input[name="username"]')
   }
 
   passwordInput() {
-    return cy.get("input[placeholder='Password']")
+    return cy.get('input[name="password"]')
   }
 
   loginButton() {
@@ -22,19 +23,12 @@ class loginPage {
     return cy.get('.oxd-alert-content-text')
   }
 
-  requiredMessage(field) {
-    return field
-      .parents('.oxd-input-group')
-      .find('.oxd-input-group__message')
+  requiredMessage(){
+    return cy.get('.oxd-text.oxd-text--span.oxd-input-field-error-message.oxd-input-group__message')
   }
+
 
   // Action
-  visit() {
-    cy.intercept('GET', '**/core/i18n/messages').as('loadI18n')
-    cy.visit('/auth/login')
-    cy.wait('@loadI18n')
-  }
-
   login(username, password) {
     if (username) this.usernameInput().type(username)
     if (password) this.passwordInput().type(password)
@@ -47,34 +41,21 @@ class loginPage {
   }
 
   socialLinkedIn() {
-    return cy.get('a[href="https://www.linkedin.com/company/orangehrm/mycompany/"]')
+  return cy.get('a[href="https://www.linkedin.com/company/orangehrm/mycompany/"]')
   }
-
   socialFacebook() {
-    return cy.get(
-      'a[href="https://www.facebook.com/OrangeHRM/"]'
-    )
+  return cy.get('a[href="https://www.facebook.com/OrangeHRM/"]')
   }
-
-  socialTwitter() {
-    return cy.get(
-      'a[href="https://twitter.com/orangehrm?lang=en"]'
-    )
-    //a[@href='https://twitter.com/orangehrm?lang=en']//*[name()='svg']
+   socialTwitter() {
+  return cy.get('a[href="https://twitter.com/orangehrm?lang=en"]')
   }
-
-  socialYouTube() {
-    return cy.get(
-      'a[href="https://www.youtube.com/c/OrangeHRMInc"]'
-    )
+   socialYoutube() {
+  return cy.get('a[href="https://www.youtube.com/c/OrangeHRMInc"]')
   }
-
   footerhrm() {
-    return cy.get(
-        'a[href="http://www.orangehrm.com"]'
-        
-    )
+    return cy.get('a[href="http://www.orangehrm.com"]')
   }
+
 }
 
 export default new loginPage()
